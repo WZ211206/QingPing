@@ -53,3 +53,7 @@ KEYSTORE="$PWD/../my-key.p12" PASS_FILE="$PWD/../my-password.txt" bash build.sh
 ```
 
 脚本使用 aapt2、javac、d8、zipalign 和 apksigner 生成 `dist/QingPing.apk`。如设置 `ECJ_JAR` 则改用 Eclipse 编译器。自签版本和仓库中的版本签名不同，无法直接覆盖安装。
+
+## 在 Windows 上校验下载
+
+在下载目录打开 PowerShell，运行 `Get-FileHash .\QingPing.apk -Algorithm SHA256`，将显示的摘要与 [SHA256SUMS.txt](dist/SHA256SUMS.txt) 中同名文件的值逐位对照。如果不一致，请先停止安装，重新从本仓库下载。
