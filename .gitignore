@@ -1,0 +1,9 @@
+*.p12
+*.keystore
+*.jks
+*.password
+*.idsig
+*.class
+local.properties
+*.env
+.DS_Store

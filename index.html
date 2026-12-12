@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9edff"><meta name="color-scheme" content="light">
+<title>轻屏 QingPing · 安卓广告过滤助手</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--blue:#1856ea;--ink:#112956;--dim:#526889;--mist:#f1f6fe;--edge:#dce6f5}
+body{background:#e6f1fc;color:var(--ink);margin:0;font:15px/1.55 system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:none;padding:0;border:0;font-weight:650;touch-action:manipulation}button:active{transform:scale(.98)}
+button:focus-visible,select:focus-visible{outline:3px solid #ffac48;outline-offset:2px}
+h1,h2,h3,p{margin:0}svg{display:block;flex:none}small{font-size:12px;color:var(--dim);font-weight:450;display:block}b{font-weight:730}
+.wrap{position:relative;margin:auto;max-width:480px;background:#f5f8fe;min-height:100vh;overflow:hidden}
+.hero{position:relative;height:297px;overflow:hidden;background:#d7ecff}
+#sky{position:absolute;width:100%;height:100%;top:0;left:0}
+#plane{animation:soar 5s ease-in-out infinite;transform-origin:313px 135px}
+#cloud{animation:drift 15s ease-in-out infinite alternate}
+@keyframes soar{50%{transform:translate(4px,-7px) rotate(3deg)}}
+@keyframes drift{to{transform:translateX(-25px)}}
+.line,.brand,.item,.copy,.cta,.pair,.icon,.bar{display:flex;align-items:center}
+.line,.bar{justify-content:space-between}.brand{gap:9px;font-size:21px;letter-spacing:1.5px;font-weight:850}.brand em{font-size:12px;letter-spacing:.1px;font-style:normal;font-weight:680;color:#34578b;margin-left:-4px}
+header{position:relative;padding:20px 6% 0}.help,.icon{border-radius:50%;width:37px;height:37px;display:grid;place-items:center;background:#ffffffbd}
+.headline{position:relative;margin:31px 6% 0;pointer-events:none}
+h1{font-size:30px;font-size:clamp(29px,8.2vw,38px);line-height:1.2;letter-spacing:-1px;font-weight:850}.headline p{font-size:13px;color:#325686;margin-top:9px;font-weight:550}
+.state{display:inline-flex;align-items:center;gap:6px;color:#1b498e;background:#ffffffe8;padding:6px 10px;font-size:11.5px;border-radius:20px;margin-top:17px;box-shadow:0 4px 14px #125fc210;font-weight:620}
+.dot{border-radius:50%;background:#488aff;width:7px;height:7px;box-shadow:0 0 0 3px #e6efff;margin-right:2px}
+.green .dot{background:#00926a;box-shadow:0 0 0 3px #cff9e9}.green{color:#087355}
+main{position:relative;margin:-39px 4.6% 0;padding-bottom:18px}
+.card{border-radius:26px;padding:20px;background:white;box-shadow:0 12px 30px #224d9b10,0 2px 4px #224d9b04}
+h2{font-size:18px;letter-spacing:-.3px}.plain{color:var(--blue);font-size:13px;display:flex;gap:3px;align-items:center}
+.item{border:1.5px solid var(--edge);padding:12px 13px;border-radius:16px;margin-top:11px;gap:12px;width:100%;text-align:left;transition:background .18s}
+.item[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 .5px var(--blue);background:#f2f7ff}
+.item b{display:flex;align-items:center;gap:7px;font-size:16px;margin-bottom:2px}
+.tag{font-style:normal;font-size:10px;color:#11644d;background:#c9f4df;border-radius:6px;padding:2px 6px}
+.emblem{display:grid;place-items:center;border-radius:13px;width:41px;height:41px;background:#d5f5eb;color:#087960;flex:none}
+.alt{background:#eae5ff;color:#7952d8}
+.radio{width:20px;height:20px;border-radius:50%;border:1.5px solid #cad5e9;margin-left:auto;flex:none}
+[aria-pressed=true] .radio{box-shadow:inset 0 0 0 4px white;border:5px solid var(--blue)}
+.copy{margin:14px 0 0;background:var(--mist);border-radius:13px;padding:0 12px;gap:6px;height:48px}
+#host{width:100%;min-width:0;background:none;border:0;font-size:14px;color:#274674;font-weight:650;font-family:monospace;letter-spacing:-.3px;padding:0}
+#copy{color:var(--blue);display:grid;place-items:center;min-width:32px;height:44px}
+.cta{background:linear-gradient(105deg,#1869fe,#234ae1);color:white;height:54px;border-radius:17px;justify-content:center;gap:10px;font-size:16px;width:100%;margin-top:15px;box-shadow:0 8px 15px #1856ea29}
+.note{font-size:12px;color:var(--dim);line-height:1.65;margin-top:15px}
+.pair{margin-top:14px;border-radius:20px;padding:15px 0;background:white;box-shadow:0 5px 20px #224d9b08}
+.pair button{width:50%;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px}
+.pair button+button{border-left:1px solid var(--edge)}.pair svg,.icon svg{color:var(--blue)}
+.end{text-align:center;font-size:11px;color:#627597;margin:17px auto 2px}
+#veil{position:fixed;top:0;bottom:0;left:0;right:0;background:#0927595c;z-index:3;display:flex;align-items:flex-end;justify-content:center}
+[hidden]{display:none!important}
+.sheet{width:100%;max-width:480px;background:white;border-radius:28px 28px 0 0;max-height:94vh;max-height:94dvh;overflow:auto;padding:22px 22px calc(26px + env(safe-area-inset-bottom));animation:lift .23s ease-out;overscroll-behavior:contain}
+@keyframes lift{from{transform:translateY(40px);opacity:.5}}
+.sheet .icon{background:var(--mist)}.sheet h2{font-size:22px}
+#body{margin-top:12px;color:#40577b;font-size:14px}#body p{margin:7px 0 13px}#body b,#body h3{color:var(--ink)}#body h3{font-size:16px;margin-top:18px}
+.box{padding:14px;background:var(--mist);border-radius:15px;margin:12px 0}
+.box.ok{color:#126547;background:#e0faef}.box.warn{color:#784800;background:#fff2da}
+.box strong{display:block;font-size:16px;overflow-wrap:anywhere}
+select{padding:12px 10px;font-size:15px;border:1px solid #c9d8ef;border-radius:13px;background:white;width:100%;font-weight:650}
+.step{display:flex;gap:12px;margin:17px 0;align-items:flex-start}.num{color:var(--blue);background:#e9f2ff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;flex:none;font-weight:750}
+.step b{display:block;font-size:15px;margin:0 0 3px}.sub{color:var(--blue);background:#ecf3ff;box-shadow:none;font-size:15px}
+#toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:#112956;color:white;border-radius:22px;z-index:10;padding:10px 19px;text-align:center;font-size:14px;pointer-events:none}
+@media(min-width:700px){body{padding:28px 0;background:linear-gradient(130deg,#c9e6ff,#f4f9ff 45%,#cee4ff);min-height:100vh}.wrap{max-width:430px;min-height:0;border-radius:36px;box-shadow:0 30px 90px #375a922b;border:5px solid white}#veil{align-items:center}.sheet{border-radius:26px;max-width:416px}}
+@media(max-height:760px) and (max-width:699px){.hero{height:255px}.headline{margin-top:20px}.state{margin-top:12px}.item{padding:9px 11px}.card{padding:16px}.note{margin-top:12px}.pair{padding:12px 0}.end{margin-top:12px}}
+@media(max-width:360px){.card{padding:15px}.item{gap:8px;padding:10px 8px}.item b{font-size:14px}small{font-size:11px}.headline p{font-size:12px}.emblem{width:33px;height:36px}#host{font-size:12px}.sheet{padding:17px}.pair button{font-size:13px}.headline{margin-left:5%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<div class="hero">
+<svg id="sky" viewBox="0 0 420 300" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="air" x2="0" y2="1"><stop stop-color="#c5e3ff"/><stop offset=".68" stop-color="#eaf8ff"/><stop offset="1" stop-color="#fff4dc"/></linearGradient>
+<linearGradient id="sea" x2=".35" y2="1"><stop stop-color="#58c9fb"/><stop offset=".58" stop-color="#398cff"/><stop offset="1" stop-color="#1651d0"/></linearGradient>
+<linearGradient id="wing" x2=".85" y2=".6"><stop stop-color="#59aaff"/><stop offset="1" stop-color="#1746e8"/></linearGradient>
+<linearGradient id="light" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#d7eaff"/></linearGradient>
+<path id="shine" d="M0-10Q1 0 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="white"/>
+</defs>
+<path fill="url(#air)" d="M0 0H420V300H0z"/>
+<circle cx="331" cy="163" r="56" fill="#fff9cc" opacity=".88"/>
+<g id="cloud" fill="white" opacity=".9"><path d="M283 92q6-12 26-9q8-22 36-15q15-33 48-15q22-35 73-22v60z"/><path d="M-30 138q30-4 44 17q35-11 46 7q36-2 47 13H-30z"/><path d="M110 217q10-15 30-12q12-21 35-11q22-35 57-15q25-16 44 6q28-4 37 31Z"/></g>
+<path fill="#acdaff" d="M0 204Q45 181 106 218Q165 184 238 220Q287 196 350 204L420 180V242H0Z"/>
+<path fill="#77b7f3" d="M0 189Q35 179 78 214L129 228Q183 209 223 227Q255 219 278 227Q358 191 420 195V239H0Z"/>
+<path fill="url(#sea)" d="M0 228H420V300H0Z"/>
+<path fill="#daffff" d="M0 228h420v2H0zm197 8h60l-26 2zm-60 8h90l-51 2zm113 5h82l-25 2zm-169 8h120l-93 3zm137 7h73l-23 2z"/>
+<path fill="#2e74d7" d="M0 204q44-2 78 21l51 13H0z"/><path fill="#184c9a" d="M0 222Q50 220 81 243l46 15H0z"/>
+<path fill="#3677d6" d="M420 187q-23 7-30 21l-39 8-29 19-38 10h136z"/>
+<path fill="#19448f" d="M420 196q-20-2-28 16l-32 8-30 25-25 6-11 18h126z"/>
+<path fill="#43be9e" d="M420 194q-25 1-28 14l-37 9-17 19 47-9z"/>
+<g transform="translate(365 173)"><path fill="white" d="M-10 47l6-37h10l6 34z"/><path fill="#97c1f2" d="M3 11l3 0 6 33-9 1z"/><path fill="#ff6744" d="M-7 25h15l1 7H-8zM-8 3l9-6 9 6z"/><path stroke="#1b4b86" stroke-width="2" d="M-5 3v7H6V3m-14 8h18M0-3v-5M0 39v6"/><path fill="#fff299" d="M-4 4h9v5h-9z"/></g>
+<path fill="none" stroke="#659ef3" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" d="M106 208C172 246 242 219 238 180C232 141 183 201 241 192Q270 191 305 148"/>
+<g id="plane"><path fill="#0a36b1" d="M291 130L292 179L368 78Z"/><path fill="url(#wing)" d="M246 112L375 73L336 166L292 131Z"/><path fill="url(#light)" d="M246 112L375 73L292 131Z"/><path fill="#6eaeff" d="M292 131L375 73L307 139L292 179Z"/><path fill="#cfeaff" d="M292 179L307 139L323 154Z"/><path fill="#fff" opacity=".76" d="M307 139L375 73L311 141Z"/></g>
+<use href="#shine" x="234" y="89"/><use href="#shine" x="389" y="141"/><use href="#shine" x="282" y="201"/>
+<path d="M143 249h22l-5 4h-13z" fill="#1b559d"/><path fill="white" d="M153 229v19h-11zm2 6v13h9z"/>
+</svg>
+<header class="line"><div class="brand"><svg id="logo" xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 100 100"><rect width="100" height="100" rx="30" fill="#1657eb"/><path d="M12 43L84 21L62 76L42 56Z" fill="white"/><path fill="#75c3ff" d="M42 56L84 21L49 60L40 77Z"/><path fill="#ceebff" d="M40 77L49 60L57 69Z"/><path fill="white" d="M24 52q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10"/></svg>轻屏<em>QingPing</em></div><button id="help" class="help" aria-label="帮助" data-i="help"></button></header>
+<div class="headline"><h1>让广告少一点</h1><p>用安卓自带的私人 DNS 过滤广告</p>
+<button id="state" class="state"><span class="dot"></span><span id="stateText">免安装指南 · Android 9+</span></button></div>
+</div>
+<main><div class="card">
+<div class="line"><h2>选择过滤服务</h2><button class="plain" id="compare">怎么选<span data-i="right"></span></button></div>
+<button class="item" id="a" aria-pressed="true"><span class="emblem" data-i="shield"></span><span><b>AdGuard DNS <i class="tag">日常</i></b><small>广告 · 跟踪器</small></span><span class="radio"></span></button>
+<button class="item" id="m" aria-pressed="false"><span class="emblem alt" data-i="mount"></span><span><b>Mullvad Base</b><small>广告 · 跟踪器 · 恶意域名</small></span><span class="radio"></span></button>
+<div class="copy"><input id="host" readonly aria-label="私人 DNS 主机名" value="dns.adguard-dns.com"><button id="copy" data-i="copy" aria-label="只复制地址"></button></div>
+<button id="go" class="cta">复制地址，查看设置步骤 <span data-i="arrow"></span></button>
+<p class="note">启用后，所选服务商会处理系统 DNS 查询。部分视频贴片、信息流广告仍会显示。</p>
+</div>
+<div class="pair"><button id="check"><span data-i="check"></span>核对状态</button><button id="undo"><span data-i="undo"></span>恢复网络</button></div>
+<p class="end">无需 Root · 不占用 VPN · 无需注册</p>
+</main></div>
+<div id="veil" hidden><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="title"><div class="bar"><h2 id="title"></h2><button id="close" class="icon" aria-label="关闭" data-i="close"></button></div><div id="body"></div></section></div>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),N=window.QingPing;
+const paths={help:'<circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.7 2c-1 .7-2 1-2 2.1M12 16.4v.1"/>',right:'<path d="M9 6l6 6-6 6"/>',arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',shield:'<path d="M12 2L3 5v6q0 7 9 11 9-4 9-11V5zM8 12l3 3 5-6"/>',mount:'<path d="M2 19L10 4l5 9 3-5 5 11zM7 10l3 2 2-2"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/>',check:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="M8 10l2 2 4-4m2 8 5 5"/>',undo:'<path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>'}
+function icon(k,w=21){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+paths[k]+'</svg>'}
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i,e.classList.contains('emblem')?25:e.dataset.i==='right'?15:21))
+const hosts=['dns.adguard-dns.com','base.dns.mullvad.net'],names=['AdGuard DNS','Mullvad Base'];
+let choice=0,timer,prior,page='',status={active:false,which:-1,valid:false,vpn:false,net:false},returned=false;
+function pick(i){choice=i;$('#host').value=hosts[i];['#a','#m'].forEach((id,k)=>$(id).setAttribute('aria-pressed',k===i));}
+$('#a').onclick=()=>pick(0);$('#m').onclick=()=>pick(1)
+function tip(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2100)}
+async function copy(){
+ const i=choice,h=hosts[i]
+ try{if(N)return N.copyHost(i);if(navigator.clipboard){await navigator.clipboard.writeText(h);return true}}catch(e){}
+ try{$('#host').select();const done=document.execCommand('copy');$('#host').blur();return done}catch(e){return false}
+}
+$('#host').onclick=e=>e.target.select()
+$('#copy').onclick=async()=>tip((await copy())?'已复制，需在系统中粘贴并保存':'请长按主机名手动复制')
+function show(k,t,s){
+ if($('#veil').hidden)prior=document.activeElement
+ page=k;$('#title').textContent=t;$('#body').innerHTML=s;$('#veil').hidden=false;$('.sheet').scrollTop=0;document.body.style.overflow='hidden';$('.wrap').setAttribute('inert','');$('#close').focus({preventScroll:true})
+}
+function closePanel(){if($('#veil').hidden)return false;$('#veil').hidden=true;page='';document.body.style.overflow='';$('.wrap').removeAttribute('inert');if(prior)prior.focus({preventScroll:true});return true}
+$('#close').onclick=closePanel;$('#veil').onclick=e=>{if(e.target===$('#veil'))closePanel()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()})
+function step(i,t,d){return '<div class="step"><span class="num">'+i+'</span><div><b>'+t+'</b>'+d+'</div></div>'}
+function action(id,t,sub=false){return '<button class="cta '+(sub?'sub':'')+'" id="'+id+'">'+t+icon('arrow')+'</button>'}
+const pathsByBrand=[
+ ['通用安卓 / Pixel','网络和互联网 → 私人 DNS'],
+ ['小米 / Redmi','更多连接选项或连接与共享 → 私人 DNS'],
+ ['三星 Galaxy','连接 → 更多连接设置 → 私人 DNS'],
+ ['华为 / 荣耀','更多连接 → 私人 DNS'],
+ ['OPPO / 一加 / realme','连接与共享或更多连接 → 私人 DNS'],
+ ['vivo / iQOO','其他网络与连接 → 私人 DNS']]
+let brand=0;
+function jump(){
+ if(!N)return
+ returned=true
+ if(!N.settings()){returned=false;tip('请手动打开手机设置，搜索 DNS')}
+}
+function guide(ok){
+ show('guide','在安卓设置里粘贴',`<div class="box ${ok?'ok':'warn'}">${ok?'已复制主机名 · 还需手动保存':'未能自动复制，请长按下方地址复制'}<strong>${hosts[choice]}</strong></div>
+ <select aria-label="选择手机品牌" id="brand">${pathsByBrand.map((b,i)=>'<option value="'+i+'">'+b[0]+'</option>').join('')}</select>
+ ${step(1,'打开设置，搜索「私人 DNS」','<span id="path"></span><br>也叫「私密 DNS」或「专用 DNS」，菜单因系统版本而异。')}
+ ${step(2,'先记下原设置，再选主机名','选择「私人 DNS 提供商主机名」，粘贴上面的地址，点保存。不要加 https://。')}
+ ${step(3,'确认网络正常','重新打开常用网页。若无法上网，立即切回原设置，通常为「自动」。')}
+ ${N?action('settings','打开网络设置'):action('verify','查看核对方法')}`)
+ $('#brand').value=String(brand)
+ $('#brand').onchange=()=>{brand=Number($('#brand').value);$('#path').textContent=pathsByBrand[brand][1]}
+ $('#brand').onchange()
+ if(N)$('#settings').onclick=jump;else $('#verify').onclick=verify
+}
+$('#go').onclick=async()=>guide(await copy())
+function receive(net,active,which,valid,vpn){
+ status={net,active,which,valid,vpn}
+ const found=net&&active&&which>=0
+ $('#stateText').textContent=!net?'暂时无法读取网络':vpn?'VPN 使用中 · 查看详情':found&&valid?'系统已启用 '+(which?'Mullvad':'AdGuard'):found?'DNS 已启用 · 网络待确认':active?'其他加密 DNS · 核对':'未检测到过滤服务'
+ $('#state').classList.toggle('green',found&&valid&&!vpn)
+ if(returned){returned=false;verify()}else if(page==='verify')verify()
+}
+function verify(){
+ const {net,active,which,valid,vpn}=status,match=net&&active&&which===choice
+ let head='网页版无法读取系统状态',body='请打开手机设置，按以下步骤核对。'
+ if(N){
+ head=!net?'暂时无法读取网络':!active?'未检测到启用的私人 DNS':which>=0?'系统已启用 '+names[which]:'正在使用其他加密 DNS'
+ body=!net?'请连接 Wi-Fi 或移动网络后刷新。':(!valid?'安卓尚未确认网络可用，请先试着打开网页。':match?'当前网络已通过系统联网验证，主机名与选择一致。':'请核对系统中的主机名是否与当前选择一致。')
+ if(vpn)body+=' VPN 可能接管 DNS，实际解析路径可能不同。'
+ }
+ show('verify','核对状态',`<div class="box ${match&&valid&&!vpn?'ok':''}"><strong>${head}</strong>${body}</div>
+ ${step(1,'确认已保存以下主机名','<b>'+hosts[choice]+'</b>系统未提示连接失败。')}
+ ${step(2,'尝试打开常用网页和 App','分别在 Wi-Fi 和移动网络下检查。若异常，先恢复原设置。')}
+ <p>状态只说明系统网络配置，无法证明每个 App 都在使用该服务，或某条广告已被拦截。</p>
+ ${N?action('refresh','重新读取状态'):''}${action('restore','无法联网？恢复原设置',true)}`)
+ if(N)$('#refresh').onclick=()=>{N.refresh();tip('正在读取当前网络')}
+ $('#restore').onclick=reset
+}
+function reset(){
+ show('reset','恢复原来的网络',`<div class="box warn">无需联网即可恢复。卸载轻屏或关闭网页，都不会自动撤销系统里的私人 DNS 设置。</div>
+ ${step(1,'打开手机设置','搜索「私人 DNS」「私密 DNS」或「专用 DNS」。')}
+ ${step(2,'切回原来的选项并保存','一般为「自动」。如果之前指定了其他服务，请填回原来的主机名。')}
+ ${step(3,'重新打开网页','仍有异常可重新连接 Wi-Fi。公共网络可能需要先登录，受管理的设备请联系管理员。')}
+ ${N?action('settings','打开网络设置'):action('done','知道了')}`)
+ if(N)$('#settings').onclick=jump;else $('#done').onclick=closePanel
+}
+$('#check').onclick=$('#state').onclick=()=>{verify();if(N)N.refresh()}
+$('#undo').onclick=reset
+$('#compare').onclick=()=>show('compare','两种服务怎么选？',`<div class="box"><strong>AdGuard DNS</strong>标准模式，过滤已知广告和跟踪域名。只想减少日常广告可以先试它。</div>
+<div class="box"><strong>Mullvad Base</strong>也会过滤已知的恶意域名。规则不同，可能误拦正常内容。</div>
+<h3>只能选一种</h3><p>两者均为第三方公共 DNS，可能看到你的网络地址和查询的域名。选择可信的服务商后再启用。</p><p>网络环境会影响连接，部分地区或网络无法使用。若出现断网，先恢复原设置。</p>
+<small>服务说明 · adguard-dns.io / mullvad.net</small>`)
+$('#help').onclick=()=>show('help','关于轻屏',`<div class="box">在支持私人 DNS 的 Android 9 及以上系统中，设置一次，通常对 Wi-Fi 和移动网络都有效。</div>
+<h3>它如何过滤广告？</h3><p>当应用使用系统 DNS 查询已知广告域名时，所选服务商可以拒绝解析，减少相应广告和跟踪请求。过滤后页面可能留下空位。</p>
+<h3>哪些拦不住？</h3><p>与内容共用域名的视频贴片、信息流推广、内置素材、直接访问 IP 的广告等。独立 DNS、VPN 和浏览器安全 DNS 也可能绕过系统设置。</p>
+<h3>谁能看到我的数据？</h3><p>启用后，系统会把相关域名查询交给所选服务商。轻屏不收集浏览记录，不在后台运行。安卓安装版仅读取当前网络状态来核对配置。网页版不能读取此状态。</p>
+<h3>找不到这个选项？</h3><p>有的系统隐藏了私人 DNS 设置。请勿为此安装证书、授予无障碍权限或 Root 手机。</p><small>轻屏 QingPing · 1.0.0　/　WZ211206</small>`)
+if(N){$('#stateText').textContent='正在读取系统状态';N.refresh()}
+</script></body></html>
